@@ -37,6 +37,12 @@ no photos, no external images, no network access at run time.
 The output is fully deterministic: running the script twice produces a
 byte-identical PNG.
 
+Revision (fresh build session, 6 December 2026): the masthead gained
+classic newspaper furniture — "VOL. I · NO. 6" and "MORNING EDITION"
+flanking the title, with thin rules beside the date line — and the
+footer colophon was re-anchored so it sits fully inside the page
+instead of being clipped by the bottom edge.
+
 ## Run it
 
 ```bash

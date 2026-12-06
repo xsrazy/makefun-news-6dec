@@ -10,6 +10,13 @@ only as developments continuing on 6 December, labelled as such.
 Deterministic: no network, no clock, no randomness. Two runs produce
 byte-identical PNG output. Python 3.12/3.13 + Pillow, DejaVu fonts.
 
+Revision (fresh build session, 6 December 2026): the masthead now
+carries classic newspaper furniture - "VOL. I - NO. 6" on the left,
+"MORNING EDITION" on the right, and thin rules flanking the date
+line - and the footer colophon is vertically centred in the strip
+below its rule instead of hanging off the bottom edge of the canvas,
+where its descenders were previously clipped.
+
 Usage:
     python3 main.py            # writes /output/entry.png (variant 1)
     VARIANT=2 python3 main.py  # variant 2: lead + 4 stories, larger type
@@ -299,8 +306,16 @@ SMALL = [
 def draw_masthead(draw):
     draw.rectangle([0, 0, W, 8], fill=INK)
     draw.text((W // 2, 52), "WORLD NEWS", font=font(FSB, 54), fill=INK, anchor="mm")
+    # Newspaper furniture flanking the title (the title spans roughly
+    # x=297..727, so both side labels sit clear of it).
+    draw.text((28, 52), "VOL. I · NO. 6", font=font(FB, 15), fill=MUTED, anchor="lm")
+    draw.text((W - 28, 52), "MORNING EDITION", font=font(FB, 15), fill=MUTED, anchor="rm")
     draw.text((W // 2, 100), "SUNDAY 6 DECEMBER 2026",
               font=font(FB, 26), fill=RED, anchor="mm")
+    # Thin rules flanking the date line (the date spans roughly
+    # x=347..677, so the rules stop well short of the text).
+    draw.line([(28, 100), (290, 100)], fill=INK, width=2)
+    draw.line([(734, 100), (W - 28, 100)], fill=INK, width=2)
     draw.line([(28, 132), (W - 28, 132)], fill=INK, width=4)
     draw.line([(28, 140), (W - 28, 140)], fill=INK, width=1)
 
@@ -371,10 +386,13 @@ def main():
             y0 = top + row * (cell_h + gap)
             draw_small(draw, s, (x0, y0, x0 + cell_w, y0 + cell_h))
 
-    draw.line([(28, 994), (W - 28, 994)], fill=INK, width=2)
-    draw.text((W // 2, 1009),
+    draw.line([(28, 993), (W - 28, 993)], fill=INK, width=2)
+    # Anchor "mm" centres the colophon in the 993..1024 strip; the old
+    # top-anchored text at y=1009 ran past the bottom edge and its
+    # descenders were clipped.
+    draw.text((W // 2, 1008),
               "Sunday 6 December 2026  ·  All stories sourced and dated  ·  World news in one image",
-              font=font(FR, 14), fill=MUTED, anchor="ma")
+              font=font(FR, 14), fill=MUTED, anchor="mm")
 
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     os.chmod(os.path.dirname(OUT_PATH), 0o755)

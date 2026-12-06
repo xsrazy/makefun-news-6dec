@@ -31,8 +31,9 @@ continuing on 6 December, labelled as such ("enters third day",
 
 `main.py` draws the whole front page with code — masthead, one big lead
 story, and a 3×2 grid of smaller stories — using only Python's standard
-library plus Pillow. Every illustration is drawn from geometric shapes;
-no photos, no external images, no network access at run time.
+library: an embedded 5×7 bitmap typeface, shape-drawn illustrations, and
+a hand-rolled PNG encoder (zlib + struct). No Pillow, no font files, no
+photos, no external images, no network access at run time.
 
 The output is fully deterministic: running the script twice produces a
 byte-identical PNG.
@@ -42,6 +43,12 @@ classic newspaper furniture — "VOL. I · NO. 6" and "MORNING EDITION"
 flanking the title, with thin rules beside the date line — and the
 footer colophon was re-anchored so it sits fully inside the page
 instead of being clipped by the bottom edge.
+
+Second revision (full rewrite, 6 December 2026): `main.py` was rewritten
+from scratch as a pure standard-library program — hand-built rasteriser,
+embedded bitmap type, direct PNG encoding — with the same seven stories,
+sources and date. The masthead date line is now flanked by thin rules on
+both sides.
 
 ## Run it
 
@@ -54,10 +61,7 @@ if needed) with file mode `0644`.
 
 ## Requirements
 
-- Python 3.12 or 3.13
-- Pillow (`pip install pillow`)
-- DejaVu fonts (usually present on Linux; the script uses the paths under
-  `/usr/share/fonts/truetype/dejavu/`)
+- Python 3.12 or 3.13 (standard library only — no Pillow, no font files)
 
 ## License
 
